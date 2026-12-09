@@ -53,10 +53,12 @@ class SekuScanReaderTest extends ReaderTestBase {
         assertEquals("0.2.15", result.getToolVersion());
         assertTrue(result.isCommercial());
 
-        assertEquals(795, result.getTotalResults());
+        // A sample of a Benchmark 1.2 run: three results from each of the
+        // seven categories, not the whole scan.
+        assertEquals(21, result.getTotalResults());
     }
 
-    /** One real case from each of the seven categories the file reports. */
+    /** One case from each of the seven categories the file reports. */
     @Test
     void everyCategoryMapsToItsBenchmarkCwe() throws Exception {
         SekuScanReader reader = new SekuScanReader();
