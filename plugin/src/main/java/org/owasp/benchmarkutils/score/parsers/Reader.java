@@ -111,6 +111,7 @@ public abstract class Reader {
                 new ReshiftReader(),
                 new ScnrReader(),
                 new SeekerReader(),
+                new SekuScanReader(),
                 new SemgrepReader(),
                 new SemgrepCSVReader(),
                 new SemgrepSarifReader(),
