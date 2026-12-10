@@ -154,6 +154,7 @@ public class PMDReader extends Reader {
             case "NPathComplexity":
             case "OneDeclarationPerLine":
             case "OnlyOneReturn":
+            case "OverridingThreadRun":
             case "PackageCase":
             case "PrematureDeclaration":
             case "RedundantFieldInitializer":
@@ -190,11 +191,13 @@ public class PMDReader extends Reader {
             case "UseShortArrayInitializer":
                 // Use Try w/Resources doesn't necessarily mean: CWE 772: Missing Release of
                 // Resource after Effective Lifetime
+            case "UseStandardCharsets":
             case "UseTryWithResources":
             case "UseUnderscoresInNumericLiterals":
             case "UseUtilityClass":
             case "UseVarargs":
             case "VariableCanBeInlined":
+            case "VariableDeclarationUsageDistance":
             case "VariableNamingConventions": // Deprecated PMD rule, replaced w/ 3x more specific
                 // rules
                 return CweNumber.DONTCARE;
@@ -204,6 +207,9 @@ public class PMDReader extends Reader {
 
             case "AvoidPrintStackTrace":
                 return 209; // Generation of Error Msg Containing Sensitive Info
+
+            case "UnusedReturnValue":
+                return 252; // Unchecked Return Value
 
             case "HardCodedCryptoKey":
                 return 321; // Use of Hard-coded Crypto Key
@@ -252,6 +258,7 @@ public class PMDReader extends Reader {
             case "NullAssignment":
             case "NULL_DEREFERENCE": // FbInfer Additional rule
             case "PositionLiteralsFirstInComparisons": // Replaced by LiteralsFirstInComparisons
+            case "ReturnEmptyCollectionRatherThanNull":
                 return 476; // NULL Pointer Dereference
 
             case "ReplaceJavaUtilCalendar":
@@ -270,6 +277,7 @@ public class PMDReader extends Reader {
 
             case "IfStmtsMustUseBraces": // Deprecated PMD Rule, replaced by ControlStatementBraces
             case "ControlStatementBraces":
+            case "UnnecessaryBlock":
                 return 483; // Incorrect Block Delimitation
 
             case "ImplicitSwitchFallThrough":

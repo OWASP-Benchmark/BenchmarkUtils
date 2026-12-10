@@ -493,6 +493,8 @@ public class SonarQubeReader extends Reader {
             case "S5361":
                 return CweNumber
                         .DONTCARE; // "String#replace" should be preferred to "String#replaceAll"
+            case "S5443":
+                return 378; // Creation of Temp File with Insecure Permissions
             case "S5542":
             case "S5547":
                 return CweNumber
