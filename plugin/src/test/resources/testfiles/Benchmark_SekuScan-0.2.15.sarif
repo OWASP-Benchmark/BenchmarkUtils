@@ -1,0 +1,453 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "sekuscan",
+          "semanticVersion": "0.2.15",
+          "informationUri": "https://sekuscan.com/",
+          "rules": [
+            {
+              "id": "sekuscan/cmdi/CWE-78",
+              "name": "cmdi",
+              "shortDescription": {
+                "text": "cmdi (CWE-78)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-78"
+                ]
+              }
+            },
+            {
+              "id": "sekuscan/ldapi/CWE-90",
+              "name": "ldapi",
+              "shortDescription": {
+                "text": "ldapi (CWE-90)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-90"
+                ]
+              }
+            },
+            {
+              "id": "sekuscan/pathtraver/CWE-22",
+              "name": "pathtraver",
+              "shortDescription": {
+                "text": "pathtraver (CWE-22)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-22"
+                ]
+              }
+            },
+            {
+              "id": "sekuscan/securecookie/CWE-614",
+              "name": "securecookie",
+              "shortDescription": {
+                "text": "securecookie (CWE-614)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-614"
+                ]
+              }
+            },
+            {
+              "id": "sekuscan/sqli/CWE-89",
+              "name": "sqli",
+              "shortDescription": {
+                "text": "sqli (CWE-89)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-89"
+                ]
+              }
+            },
+            {
+              "id": "sekuscan/xpathi/CWE-643",
+              "name": "xpathi",
+              "shortDescription": {
+                "text": "xpathi (CWE-643)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-643"
+                ]
+              }
+            },
+            {
+              "id": "sekuscan/xss/CWE-79",
+              "name": "xss",
+              "shortDescription": {
+                "text": "xss (CWE-79)"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "sekuscan",
+                  "external/cwe/cwe-79"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "sekuscan/pathtraver/CWE-22",
+          "level": "error",
+          "message": {
+            "text": "pathtraver reported on BenchmarkTest00001"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/pathtraver-00/BenchmarkTest00001"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/pathtraver/CWE-22",
+          "level": "error",
+          "message": {
+            "text": "pathtraver reported on BenchmarkTest00002"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/pathtraver-00/BenchmarkTest00002"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/cmdi/CWE-78",
+          "level": "error",
+          "message": {
+            "text": "cmdi reported on BenchmarkTest00006"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/cmdi-00/BenchmarkTest00006"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/cmdi/CWE-78",
+          "level": "error",
+          "message": {
+            "text": "cmdi reported on BenchmarkTest00007"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/cmdi-00/BenchmarkTest00007"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/sqli/CWE-89",
+          "level": "error",
+          "message": {
+            "text": "sqli reported on BenchmarkTest00008"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/sqli-00/BenchmarkTest00008"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/ldapi/CWE-90",
+          "level": "error",
+          "message": {
+            "text": "ldapi reported on BenchmarkTest00012"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/ldapi-00/BenchmarkTest00012"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/xss/CWE-79",
+          "level": "error",
+          "message": {
+            "text": "xss reported on BenchmarkTest00013"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/xss-00/BenchmarkTest00013"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/xss/CWE-79",
+          "level": "error",
+          "message": {
+            "text": "xss reported on BenchmarkTest00014"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/xss-00/BenchmarkTest00014"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/cmdi/CWE-78",
+          "level": "error",
+          "message": {
+            "text": "cmdi reported on BenchmarkTest00015"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/cmdi-00/BenchmarkTest00015"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/sqli/CWE-89",
+          "level": "error",
+          "message": {
+            "text": "sqli reported on BenchmarkTest00018"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/sqli-00/BenchmarkTest00018"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/ldapi/CWE-90",
+          "level": "error",
+          "message": {
+            "text": "ldapi reported on BenchmarkTest00021"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/ldapi-00/BenchmarkTest00021"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/sqli/CWE-89",
+          "level": "error",
+          "message": {
+            "text": "sqli reported on BenchmarkTest00024"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/sqli-00/BenchmarkTest00024"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/pathtraver/CWE-22",
+          "level": "error",
+          "message": {
+            "text": "pathtraver reported on BenchmarkTest00028"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/pathtraver-00/BenchmarkTest00028"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/xss/CWE-79",
+          "level": "error",
+          "message": {
+            "text": "xss reported on BenchmarkTest00030"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/xss-00/BenchmarkTest00030"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/ldapi/CWE-90",
+          "level": "error",
+          "message": {
+            "text": "ldapi reported on BenchmarkTest00044"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/ldapi-00/BenchmarkTest00044"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/securecookie/CWE-614",
+          "level": "error",
+          "message": {
+            "text": "securecookie reported on BenchmarkTest00087"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/securecookie-00/BenchmarkTest00087"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/securecookie/CWE-614",
+          "level": "error",
+          "message": {
+            "text": "securecookie reported on BenchmarkTest00169"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/securecookie-00/BenchmarkTest00169"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/securecookie/CWE-614",
+          "level": "error",
+          "message": {
+            "text": "securecookie reported on BenchmarkTest00170"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/securecookie-00/BenchmarkTest00170"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/xpathi/CWE-643",
+          "level": "error",
+          "message": {
+            "text": "xpathi reported on BenchmarkTest00207"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/xpathi-00/BenchmarkTest00207"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/xpathi/CWE-643",
+          "level": "error",
+          "message": {
+            "text": "xpathi reported on BenchmarkTest00442"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/xpathi-00/BenchmarkTest00442"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "sekuscan/xpathi/CWE-643",
+          "level": "error",
+          "message": {
+            "text": "xpathi reported on BenchmarkTest00607"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "https://127.0.0.1:19350/benchmark/xpathi-00/BenchmarkTest00607"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
