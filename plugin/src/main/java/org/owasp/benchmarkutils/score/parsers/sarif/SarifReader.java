@@ -42,13 +42,23 @@ public abstract class SarifReader extends Reader {
     private final String expectedToolName;
     private final boolean isCommercial;
     private final CweSourceType cweSourceType;
+    private final TestSuiteResults.ToolType toolType;
 
     private final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
 
     public SarifReader(String expectedToolName, boolean isCommercial, CweSourceType cweSourceType) {
+        this(expectedToolName, isCommercial, cweSourceType, TestSuiteResults.ToolType.SAST);
+    }
+
+    public SarifReader(
+            String expectedToolName,
+            boolean isCommercial,
+            CweSourceType cweSourceType,
+            TestSuiteResults.ToolType toolType) {
         this.expectedToolName = expectedToolName;
         this.isCommercial = isCommercial;
         this.cweSourceType = cweSourceType;
+        this.toolType = toolType;
     }
 
     @Override
@@ -231,8 +241,7 @@ public abstract class SarifReader extends Reader {
     }
 
     private TestSuiteResults testSuiteResults(ResultFile resultFile) {
-        return new TestSuiteResults(
-                toolName(resultFile), isCommercial, TestSuiteResults.ToolType.SAST);
+        return new TestSuiteResults(toolName(resultFile), isCommercial, toolType);
     }
 
     /**

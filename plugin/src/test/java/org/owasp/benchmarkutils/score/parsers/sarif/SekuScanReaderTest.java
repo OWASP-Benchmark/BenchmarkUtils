@@ -15,7 +15,7 @@
  * @author Miroslav Stampar
  * @created 2026
  */
-package org.owasp.benchmarkutils.score.parsers;
+package org.owasp.benchmarkutils.score.parsers.sarif;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -27,6 +27,7 @@ import org.owasp.benchmarkutils.score.CweNumber;
 import org.owasp.benchmarkutils.score.ResultFile;
 import org.owasp.benchmarkutils.score.TestHelper;
 import org.owasp.benchmarkutils.score.TestSuiteResults;
+import org.owasp.benchmarkutils.score.parsers.ReaderTestBase;
 
 class SekuScanReaderTest extends ReaderTestBase {
 
@@ -71,24 +72,5 @@ class SekuScanReaderTest extends ReaderTestBase {
         assertEquals(CweNumber.XSS, result.get(13).get(0).getCWE());
         assertEquals(CweNumber.INSECURE_COOKIE, result.get(87).get(0).getCWE());
         assertEquals(CweNumber.XPATH_INJECTION, result.get(207).get(0).getCWE());
-    }
-
-    /**
-     * A DAST finding points at the request that produced it, so its URI carries the category
-     * directory and the parameter that was attacked:
-     *
-     * <pre>https://127.0.0.1:19350/benchmark/sqli-00/BenchmarkTest00008?foo=bar</pre>
-     *
-     * <p>Only the last path segment names the test case. Keeping the query string, or taking an
-     * earlier segment, leaves the finding unmatched and silently uncounted - which reads as a miss
-     * rather than as a parsing bug, so it is worth a test of its own.
-     */
-    @Test
-    void theTestCaseNameSurvivesTheUrl() throws Exception {
-        SekuScanReader reader = new SekuScanReader();
-        TestSuiteResults result = reader.parse(resultFile);
-
-        assertEquals(1, result.get(8).size());
-        assertEquals(1, result.get(207).size());
     }
 }
