@@ -109,7 +109,7 @@ public class ParasoftReader extends Reader {
             tcr.setEvidence(getAttributeValue("msg", flaw));
 
             String testcase = getAttributeValue("locFile", flaw);
-            testcase = testcase.substring(testcase.lastIndexOf('/'));
+            testcase = testcase.substring(testcase.lastIndexOf('/') + 1);
             if (testcase.startsWith(BenchmarkScore.TESTCASENAME)) {
                 tcr.setNumber(testNumber(testcase));
                 return tcr;
