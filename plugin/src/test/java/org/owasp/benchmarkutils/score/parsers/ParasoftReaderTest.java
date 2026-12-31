@@ -53,9 +53,10 @@ public class ParasoftReaderTest extends ReaderTestBase {
         assertEquals("Parasoft Jtest", result.getToolName());
         assertEquals("0:12:34", result.getTime());
 
-        assertEquals(2, result.getTotalResults());
+        assertEquals(3, result.getTotalResults());
 
         assertEquals(CweNumber.PATH_TRAVERSAL, result.get(1).get(0).getCWE());
         assertEquals(CweNumber.XSS, result.get(2).get(0).getCWE());
+        assertEquals(CweNumber.WEAK_RANDOM, result.get(3).get(0).getCWE());
     }
 }
