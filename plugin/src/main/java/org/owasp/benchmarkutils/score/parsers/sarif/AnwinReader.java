@@ -32,15 +32,16 @@ public class AnwinReader extends SarifReader {
     public TestSuiteResults parse(ResultFile resultFile) throws Exception {
         JSONArray runs = resultFile.json().getJSONArray("runs");
         for (int i = 0; i < runs.length(); i++) {
-            removeFalsePositives(runs.getJSONObject(i).getJSONArray("results"));
+            removeUncounted(runs.getJSONObject(i).getJSONArray("results"));
         }
 
         return super.parse(resultFile);
     }
 
-    private static void removeFalsePositives(JSONArray results) {
+    private static void removeUncounted(JSONArray results) {
         for (int i = results.length() - 1; i >= 0; i--) {
-            if (isMarkedAsFalsePositive(results.getJSONObject(i))) {
+            JSONObject result = results.getJSONObject(i);
+            if (isMarkedAsFalsePositive(result) || hasNoCweNumber(result)) {
                 results.remove(i);
             }
         }
@@ -51,5 +52,10 @@ public class AnwinReader extends SarifReader {
         return properties != null
                 && (properties.optBoolean("likelyFalse", false)
                         || "FALSE_POSITIVE".equals(properties.optString("status")));
+    }
+
+    private static boolean hasNoCweNumber(JSONObject result) {
+        JSONObject properties = result.optJSONObject("properties");
+        return properties == null || !properties.has("cwe");
     }
 }

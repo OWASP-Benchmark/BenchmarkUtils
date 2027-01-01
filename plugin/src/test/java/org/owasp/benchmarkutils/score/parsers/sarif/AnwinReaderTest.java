@@ -21,6 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.owasp.benchmarkutils.score.BenchmarkScore;
@@ -61,5 +63,19 @@ public class AnwinReaderTest extends ReaderTestBase {
         assertNull(result.get(3));
         assertNull(result.get(4));
         assertNull(result.get(5));
+    }
+
+    @Test
+    void readerPrintsNoWarningForResultsWithoutCweNumber() throws Exception {
+        PrintStream original = System.out;
+        ByteArrayOutputStream printed = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(printed, true));
+        try {
+            new AnwinReader().parse(resultFile);
+        } finally {
+            System.setOut(original);
+        }
+
+        assertEquals("", printed.toString());
     }
 }
