@@ -42,6 +42,7 @@ import org.owasp.benchmarkutils.score.parsers.sarif.OpenTaintReader;
 import org.owasp.benchmarkutils.score.parsers.sarif.PTAIReader;
 import org.owasp.benchmarkutils.score.parsers.sarif.PVSStudioReader;
 import org.owasp.benchmarkutils.score.parsers.sarif.PrecautionReader;
+import org.owasp.benchmarkutils.score.parsers.sarif.SekuScanReader;
 import org.owasp.benchmarkutils.score.parsers.sarif.SemgrepSarifReader;
 import org.owasp.benchmarkutils.score.parsers.sarif.SnykReader;
 import org.w3c.dom.NamedNodeMap;
@@ -111,6 +112,7 @@ public abstract class Reader {
                 new ReshiftReader(),
                 new ScnrReader(),
                 new SeekerReader(),
+                new SekuScanReader(),
                 new SemgrepReader(),
                 new SemgrepCSVReader(),
                 new SemgrepSarifReader(),
